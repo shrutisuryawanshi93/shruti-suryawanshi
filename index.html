@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shruti Suryawanshi — Product Manager, Billing &amp; Monetization</title>
+<meta name="description" content="Product manager working on subscription billing, revenue recovery and payments. Case studies from CSG Ascendon and Amdocs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ledger:#EEF1E9;
+    --sheet:#FBFCFA;
+    --ink:#1C2419;
+    --muted:#5C6656;
+    --rule:#C7D0BC;
+    --rule-soft:#DDE3D5;
+    --debit:#9B3026;
+    --credit:#2E6B45;
+    --flag:#B8860B;
+    --measure:66ch;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ledger);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:19px;
+    line-height:1.62;
+    font-weight:300;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+
+  /* ---------- ledger ruling ---------- */
+  .ruled{
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 30px,
+      var(--rule-soft) 30px,
+      var(--rule-soft) 31px
+    );
+  }
+
+  /* ---------- masthead ---------- */
+  header{padding:64px 0 0}
+  .name{
+    font-size:clamp(2.5rem,7vw,4.4rem);
+    line-height:1.02;
+    font-weight:400;
+    letter-spacing:-.022em;
+    margin:0;
+  }
+  .role{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.79rem;
+    font-weight:500;
+    letter-spacing:.06em;
+    color:var(--muted);
+    margin:18px 0 0;
+    line-height:1.7;
+  }
+  .lede{
+    font-size:clamp(1.22rem,2.5vw,1.5rem);
+    line-height:1.5;
+    max-width:34ch;
+    margin:38px 0 0;
+    font-weight:300;
+  }
+
+  /* ---------- hero ledger ---------- */
+  .statement{
+    margin:56px 0 0;
+    background:var(--sheet);
+    border:1px solid var(--rule);
+    padding:26px 26px 20px;
+  }
+  .statement-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:11px;
+    margin-bottom:6px;
+  }
+  .statement-title{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:.03em;
+  }
+  .statement-sub{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.71rem;
+    color:var(--muted);
+  }
+  .row{
+    display:grid;
+    grid-template-columns:1fr auto 108px;
+    gap:14px;
+    align-items:baseline;
+    padding:11px 0;
+    border-bottom:1px solid var(--rule-soft);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.83rem;
+  }
+  .row:last-of-type{border-bottom:0}
+  .row .desc{line-height:1.45}
+  .row .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .state{text-align:right;font-size:.73rem;font-weight:500;white-space:nowrap}
+  .is-fail .state,.is-fail .amt{color:var(--debit)}
+  .is-void{color:var(--muted)}
+  .is-void .desc{text-decoration:line-through;text-decoration-thickness:1px}
+  .is-good .state,.is-good .amt{color:var(--credit)}
+  .row .note{
+    display:block;
+    font-family:"Newsreader",serif;
+    font-size:.94rem;
+    font-style:italic;
+    color:var(--muted);
+    margin-top:3px;
+    line-height:1.4;
+  }
+  .reveal{opacity:0;transform:translateY(5px)}
+  .go .reveal{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+  .go .r1{transition-delay:.15s}
+  .go .r2{transition-delay:.55s}
+  .go .r3{transition-delay:.95s}
+  .go .r4{transition-delay:1.35s}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none}
+    .go .reveal{transition:none}
+  }
+  .statement-foot{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.7rem;
+    color:var(--muted);
+    border-top:1px solid var(--ink);
+    margin-top:8px;
+    padding-top:10px;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0 0}
+  .section-mark{
+    border-top:2px solid var(--ink);
+    padding-top:9px;
+    margin-bottom:34px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.74rem;
+    font-weight:500;
+    letter-spacing:.05em;
+    color:var(--muted);
+  }
+  h2{
+    font-size:clamp(1.7rem,3.6vw,2.3rem);
+    line-height:1.16;
+    font-weight:400;
+    letter-spacing:-.014em;
+    margin:0 0 8px;
+    max-width:24ch;
+  }
+  .kicker{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.75rem;
+    color:var(--muted);
+    margin:0 0 30px;
+  }
+  p{max-width:var(--measure)}
+
+  /* ---------- case study line items ---------- */
+  .item{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:30px;
+    padding:22px 0;
+    border-top:1px solid var(--rule);
+  }
+  .item-label{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.75rem;
+    font-weight:500;
+    color:var(--muted);
+    line-height:1.5;
+    padding-top:.42em;
+  }
+  .item-body>*:first-child{margin-top:0}
+  .item-body>*:last-child{margin-bottom:0}
+  .item-body p+p{margin-top:.85em}
+
+  ol.options{
+    list-style:none;
+    counter-reset:opt;
+    padding:0;
+    margin:0;
+    max-width:var(--measure);
+  }
+  ol.options li{
+    counter-increment:opt;
+    position:relative;
+    padding-left:36px;
+    margin-bottom:15px;
+  }
+  ol.options li:last-child{margin-bottom:0}
+  ol.options li::before{
+    content:counter(opt);
+    position:absolute;
+    left:0;
+    top:.18em;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    color:var(--muted);
+    border:1px solid var(--rule);
+    width:21px;
+    height:21px;
+    display:grid;
+    place-items:center;
+  }
+  .chosen{color:var(--credit);font-weight:400}
+  .chosen::before{border-color:var(--credit)!important;color:var(--credit)!important}
+
+  .fill{
+    background:rgba(184,134,11,.13);
+    border-bottom:1px solid var(--flag);
+    padding:1px 5px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.78rem;
+    color:#6E5307;
+  }
+
+  blockquote{
+    margin:0;
+    padding-left:18px;
+    border-left:2px solid var(--rule);
+    font-style:italic;
+    color:var(--muted);
+    max-width:58ch;
+  }
+
+  /* ---------- how I work ---------- */
+  .principles{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+    gap:0;
+    border-top:1px solid var(--rule);
+  }
+  .principle{
+    padding:24px 26px 26px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .principle h3{
+    font-size:1.12rem;
+    font-weight:500;
+    margin:0 0 7px;
+    line-height:1.3;
+  }
+  .principle p{font-size:.97rem;color:var(--muted);margin:0;line-height:1.55}
+
+  /* ---------- footer ---------- */
+  footer{padding:74px 0 70px;margin-top:76px;border-top:2px solid var(--ink)}
+  .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 34px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.83rem;
+    margin-top:20px;
+  }
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--ink)}
+  a:focus-visible{outline:2px solid var(--credit);outline-offset:3px;border-radius:1px}
+  .footnote{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.7rem;
+    color:var(--muted);
+    margin-top:40px;
+    max-width:70ch;
+    line-height:1.6;
+  }
+
+  @media (max-width:720px){
+    body{font-size:17px}
+    .wrap{padding:0 20px}
+    header{padding-top:44px}
+    section{padding-top:58px}
+    .item{grid-template-columns:1fr;gap:9px;padding:20px 0}
+    .item-label{padding-top:0}
+    .row{grid-template-columns:1fr 92px;grid-template-areas:"desc amt" "state state";row-gap:5px}
+    .row .desc{grid-area:desc}
+    .row .amt{grid-area:amt}
+    .row .state{grid-area:state;text-align:left}
+    .statement{padding:20px 18px 16px}
+    .principle{padding-right:0}
+  }
+</style>
+</head>
+<body class="ruled">
+
+<div class="wrap">
+
+  <header>
+    <h1 class="name">Shruti Suryawanshi</h1>
+    <p class="role">Product manager — subscription billing, revenue recovery, payments<br>Pune, India</p>
+    <p class="lede">I work on the part of software that decides how companies get paid, and what happens when they don't.</p>
+
+    <div class="statement" id="stmt">
+      <div class="statement-head">
+        <span class="statement-title">Subscriber ledger</span>
+        <span class="statement-sub">what a failed renewal used to cost</span>
+      </div>
+
+      <div class="row is-fail reveal r1">
+        <span class="desc">Monthly renewal charge</span>
+        <span class="amt">499.00</span>
+        <span class="state">Declined</span>
+      </div>
+
+      <div class="row is-void reveal r2">
+        <span class="desc">Service suspended
+          <span class="note">The old default. A customer who never chose to leave, gone over an expired card.</span>
+        </span>
+        <span class="amt">—</span>
+        <span class="state">Revenue lost</span>
+      </div>
+
+      <div class="row reveal r3">
+        <span class="desc">Balance moved to postpaid
+          <span class="note">What I designed instead: treat it as money owed, not a reason to cut someone off.</span>
+        </span>
+        <span class="amt">499.00</span>
+        <span class="state">Carried</span>
+      </div>
+
+      <div class="row is-good reveal r4">
+        <span class="desc">Recovered through existing dunning cycle</span>
+        <span class="amt">499.00</span>
+        <span class="state">Settled</span>
+      </div>
+
+      <p class="statement-foot">Service stayed on. No new infrastructure was built.</p>
+    </div>
+  </header>
+
+  <section id="work">
+    <p class="section-mark">Case study one</p>
+    <h2>Recovering revenue from failed subscription renewals</h2>
+    <p class="kicker">CSG International — Ascendon platform, 2025</p>
+
+    <div class="item">
+      <div class="item-label">Context</div>
+      <div class="item-body">
+        <p>Ascendon is CSG's cloud SaaS monetization platform. I own product definition across order management and billing for enterprise subscription businesses including Telenor, Charter and Lyse, serving 150 million subscribers.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">The problem</div>
+      <div class="item-body">
+        <p>When a prepaid subscription renewal failed — an expired card, an insufficient balance — the platform had two options: suspend the service, or remove the subscription entirely. The customer lost access over what was usually a temporary payment issue. The business lost the recurring revenue permanently. Care agents were unpicking these one account at a time.</p>
+        <p>Nobody had filed this as a defect. It was simply how the system had always behaved, and the manual work around it had been absorbed into the cost of running the platform.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">Why it mattered</div>
+      <div class="item-body">
+        <p>Involuntary churn is the cheapest churn to fix, because the customer still wants the product. Every suspended subscription on this path was someone who hadn't decided to leave — they'd just had a card decline.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">What I considered</div>
+      <div class="item-body">
+        <ol class="options">
+          <li>Build a dedicated retry-and-recovery service. Most control and most future flexibility — also the largest build, a new system to operate, and months before a single rupee was protected.</li>
+          <li>Extend the grace period before suspension. Cheapest possible change. Delays the problem rather than solving it; the money is still uncollected when the grace period ends.</li>
+          <li class="chosen">Move the failed amount onto the subscriber's postpaid balance and recover it through the dunning and collections flow that already existed.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">The decision</div>
+      <div class="item-body">
+        <p>The third option. The platform already had a working, tested, operated mechanism for pursuing money owed. A failed prepaid renewal wasn't a new class of problem — it was an existing class of problem arriving through a different door.</p>
+        <p>Reframing it that way meant no new infrastructure, no new operational surface for support to learn, and a much shorter path to protecting revenue.</p>
+        <blockquote>The trade-off I accepted: less flexibility. A purpose-built service could have done smarter things — adaptive retry timing, card-updater integration, targeted recovery messaging. I gave that up for speed and operational simplicity, and at that stage I'd make the same call again.</blockquote>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">Outcome</div>
+      <div class="item-body">
+        <p>Service now stays active through a failed renewal. The amount is pursued through an existing collections path instead of being written off. Manual agent intervention on this path was removed entirely.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">What I'd do differently</div>
+      <div class="item-body">
+        <p>I'd have defined the success metric before designing rather than after. I could argue the change qualitatively and I was confident it was right — but I should have instrumented the recovery rate from day one, so the improvement was measurable rather than assertable. That's the habit I've carried into everything since.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-mark">Case study two</p>
+    <h2>Turning a defect generator into a single action</h2>
+    <p class="kicker">CSG International — Ascendon platform, 2025</p>
+
+    <div class="item">
+      <div class="item-label">Context</div>
+      <div class="item-body">
+        <p>Care agents regularly needed to move an active offer from one subscriber to another — family accounts restructuring, business accounts changing hands, customers switching devices.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">The problem</div>
+      <div class="item-body">
+        <p>The transfer was manual and multi-step. An agent validated both accounts, aligned two different renewal cycles, recalculated any mid-cycle discounts, then resolved the SKUs, properties and penalty conditions attached to the offer.</p>
+        <p>Every step was somewhere to make a mistake, and mistakes didn't surface at the point of failure — they surfaced weeks later as billing discrepancies, which cost considerably more to investigate and correct than the original transfer cost to perform.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">Why it mattered</div>
+      <div class="item-body">
+        <p>This wasn't a feature request. It was a defect generator. The work was already being done — it was just being done unreliably by people rather than reliably by the system.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">What I considered</div>
+      <div class="item-body">
+        <ol class="options">
+          <li>Better agent tooling — checklists and validation warnings at each step. Cheap, reduces the error rate, doesn't remove it.</li>
+          <li>Restrict transfers to simple cases only. Removes the error class by removing the capability, and pushes every hard case into manual escalation.</li>
+          <li class="chosen">Automate the transfer as a single validated action, with the resolution rules owned by the system.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">The decision</div>
+      <div class="item-body">
+        <p>The third, but scoped carefully. The complexity was never in the transfer itself — it was in everything attached to the offer. So the design centred on resolution rules: what happens to a mid-cycle discount, how two different billing cycles reconcile, which penalty conditions travel with the offer and which stay with the original account.</p>
+        <p>Those rules were the product. The single-action interface was only how they were exposed.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">Outcome</div>
+      <div class="item-body">
+        <p>One agent action now replaces the manual sequence. Both subscribers are validated up front; renewal alignment, discount recalculation and entitlement resolution happen inside the system.</p>
+        </div>
+    </div>
+
+    <div class="item">
+      <div class="item-label">What I'd do differently</div>
+      <div class="item-body">
+        <p>I'd have shipped the resolution rules as a service before building the agent-facing action. The same logic is needed anywhere offers move between accounts — self-service, bulk migration, partner channels — and building interface-first made it harder to reuse than it needed to be.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-mark">How I work</p>
+    <div class="principles">
+      <div class="principle">
+        <h3>Reuse beats build</h3>
+        <p>The best solution is often a mechanism that already exists, pointed at a problem nobody had connected it to.</p>
+      </div>
+      <div class="principle">
+        <h3>Ask what the request is for</h3>
+        <p>Stated asks and underlying intent are different things. I'd rather challenge a requirement early than deliver the wrong thing correctly.</p>
+      </div>
+      <div class="principle">
+        <h3>Rules are the product</h3>
+        <p>In billing, the interface is rarely the hard part. The edge cases are where the value and the defects both live.</p>
+      </div>
+      <div class="principle">
+        <h3>Read the code</h3>
+        <p>I built software for three years before product. It means I can weigh a technical trade-off rather than relay one.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Open to product roles in billing, payments and B2B SaaS.</h2>
+    <div class="contact">
+      <a href="mailto:shruti.suryawanshi93@gmail.com">shruti.suryawanshi93@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shruti-suryawanshi-62a516a7/">LinkedIn</a>
+      <span>Pune, India</span>
+    </div>
+    <p class="footnote">Case studies describe problem framing and design reasoning. Implementation details, customer data and commercial figures are omitted.</p>
+  </footer>
+
+</div>
+
+<script>
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.getElementById('stmt').classList.add('go');
+    });
+  });
+</script>
+</body>
+</html>
