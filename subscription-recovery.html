@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An anonymized CSG Ascendon case study on service continuity and postpaid collections after a failed subscription renewal.">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>Subscription recovery and service continuity · Shruti Suryawanshi</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SS</span> Shruti Suryawanshi</a><nav aria-label="Main navigation"><a href="./#work">All work</a><a href="./#about">About</a></nav></header>
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="back" href="./#work">← Selected work</a>
+      <p class="eyebrow"><span class="dot"></span> CSG Ascendon · Anonymized enterprise work</p>
+      <h1>Subscription recovery and <em>service continuity.</em></h1>
+      <p class="lead">A routine payment failure could interrupt a subscriber’s service. I defined when the unpaid amount could move to an existing postpaid account so Collections could follow up while the subscription stayed active.</p>
+      <dl class="case-meta"><div><dt>My role</dt><dd>Product Owner, Core / APIs</dd></div><div><dt>Who it served</dt><dd>A telecom operator and its subscribers</dd></div><div><dt>Evidence</dt><dd>Demo completed</dd></div></dl>
+    </header>
+    <div class="case-layout">
+      <nav class="case-nav" aria-label="On this page"><a href="#brief">Two-minute summary</a><a href="#decision">Product decision</a><a href="#rules">Decision rules</a><a href="#acceptance">Acceptance criteria</a><a href="#measure">Rollout and KPIs</a></nav>
+      <div class="case-content">
+        <section id="brief"><h2>Two-minute summary</h2><p>An eligible subscriber’s renewal could fail even when their operator already had a way to manage unpaid balances. The existing failure path could interrupt service, while the Collections team could act only on charges visible to its workflow.</p><p>I owned the functional use cases, the scope of configuration, the Ordering-to-Billing handoff and the validation scenarios. For the operator’s initial scope, we chose to post eligible unpaid amounts to the linked postpaid account immediately and keep the subscription active once the handoff succeeded. Billing and Collections could then handle the balance through their established process.</p><div class="callout"><strong>Evidence</strong><p>The demo was completed. Production recovery, retention and support impact were outside the evidence available for this case study.</p></div></section>
+        <section id="decision"><h2>Why reuse Collections?</h2><p>I compared options around two goals: keep service available for eligible customers and make the debt actionable for the operator.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Recovery options"><table><thead><tr><th scope="col">Option</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><th scope="row">Build a recovery service</th><td>More control over retry timing and communication, with a new operating workflow to build and support.</td></tr><tr><th scope="row">Extend the grace period</th><td>Delays interruption. The unpaid amount still needs a route into Collections.</td></tr><tr><th scope="row">Reuse postpaid Collections</th><td>Gives Collections a balance it can act on. Eligibility depends on having a linked postpaid account and an enabled operator configuration.</td></tr></tbody></table></div>
+          <figure class="flow-figure"><figcaption>Eligible renewal failure</figcaption><ol class="diagram"><li><strong>Payment fails</strong><span>Ordering identifies the failed renewal.</span></li><li><strong>Check eligibility</strong><span>Confirm configuration and linked postpaid account.</span></li><li><strong>Post the amount</strong><span>Billing records a traceable balance entry.</span></li><li><strong>Continue service</strong><span>Collections can follow up on the balance.</span></li></ol></figure>
+        </section>
+        <section id="rules"><h2>What happens in each case?</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Renewal decision rules"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th><th scope="col">Scope</th></tr></thead><tbody><tr><th scope="row">Enabled operator, eligible postpaid link, failed renewal</th><td>Send the eligible amount to Billing for postpaid collection. Keep the subscription active after a confirmed handoff.</td><td>Initial design</td></tr><tr><th scope="row">Feature disabled or no eligible linked account</th><td>Follow existing renewal-failure policy. Leave the postpaid balance untouched.</td><td>Eligibility boundary</td></tr><tr><th scope="row">Handoff fails or returns an unclear result</th><td>Surface an exception. Reconcile the Billing record before replaying the request or treating it as complete.</td><td>Proposed follow-up</td></tr><tr><th scope="row">Grace-period combinations or penalty charges</th><td>Scope and validate independently before adding them to this flow.</td><td>Outside this case study</td></tr></tbody></table></div>
+        </section>
+        <section id="acceptance"><h2>Acceptance criteria</h2><p>Public summary of the validation criteria for the core scenario.</p><ol class="criteria"><li>Given the feature is enabled and the subscriber has an eligible linked postpaid account, when the renewal payment fails, send the failed renewal amount to Billing for that account.</li><li>Given Billing confirms the handoff, keep the subscription active through the eligible failure path.</li><li>Given a successful transfer, show one traceable balance entry for the failed charge so Billing and Collections can verify the amount and find the original renewal.</li><li>Given the feature is disabled or the subscriber is ineligible, follow the existing failure policy without creating a postpaid charge.</li></ol></section>
+        <section id="measure"><h2>How I’d measure the rollout</h2><p>This is a proposed pilot and measurement plan. The demo checked the functional path. A pilot would test how it behaves with live volumes and exceptions.</p>
+          <ol class="steps"><li><strong>Before launch.</strong> Product and Billing confirm eligibility, expected behavior and traceability. QA covers successful, ineligible, duplicate and ambiguous handoff scenarios.</li><li><strong>Pilot one operator cohort.</strong> Product owns configuration and expansion. Billing reconciles postings, Collections reviews debt movement and Care monitors service complaints. Pause expansion and investigate incorrect or duplicate transfers.</li><li><strong>Review after 30 days.</strong> Analytics reports fully matured cohorts against an agreed eligible baseline. Product, Billing and Collections review recovery and debt together before expanding.</li></ol>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Proposed pilot metrics"><table><thead><tr><th scope="col">Metric</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row">30-day recovery rate by value</th><td>Cash collected against eligible failed renewal invoices within 30 days of failure, divided by total eligible failed invoice value in the same matured cohort. A postpaid balance transfer itself counts as zero cash collected.</td></tr><tr><th scope="row">Service continuity</th><td>Share of eligible failed renewals with uninterrupted service through the first 24 hours.</td></tr><tr><th scope="row">Retention</th><td>Share of eligible subscribers who churn within 30 days, segmented by reason where available.</td></tr><tr><th scope="row">Guardrails</th><td>30+ day aged debt, write-offs, incorrect or duplicate transfers, and complaints per 100 eligible failures.</td></tr></tbody></table></div>
+          <p><strong>Questions to settle before the pilot.</strong> Can Collections tie partial payments back to the failed renewal? Who owns reconciliation when a handoff result is ambiguous? What threshold for aged debt and complaints would pause expansion?</p>
+        </section>
+      </div>
+    </div>
+    <a class="next-case" href="integration-activation.html"><span class="eyebrow">Next case study</span><strong>Enterprise integration activation <span aria-hidden="true">↗</span></strong></a>
+  </main>
+  <footer class="site-foot wrap"><span>Shruti Suryawanshi</span><a href="https://www.linkedin.com/in/shruti-suryawanshi-62a516a7/">LinkedIn ↗</a></footer>
+</body>
+</html>
