@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shruti Suryawanshi’s product case study on billing support triage, AI guardrails and SQL analysis, with a working demo on synthetic cases.">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>AI-assisted billing support and analytics · Shruti Suryawanshi</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="module" src="billing-demo.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SS</span> Shruti Suryawanshi</a><nav aria-label="Main navigation"><a href="./#work">All work</a><a href="./#about">About</a></nav></header>
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="back" href="./#work">← Selected work</a>
+      <p class="eyebrow"><span class="dot amber"></span> Independent product concept</p>
+      <h1>AI-assisted billing support <em>and analytics.</em></h1>
+      <p class="lead">When a renewal fails or a charge looks wrong, what should Support check before asking Billing to act? I designed a triage workflow that explains the case, cites the applicable rule and shows what evidence is still missing.</p>
+      <dl class="case-meta"><div><dt>My role</dt><dd>Product scope, prototype, evaluation &amp; SQL</dd></div><div><dt>Users</dt><dd>Billing support and operations teams</dd></div><div><dt>Evidence</dt><dd>Working rules demo and 24 synthetic test cases</dd></div></dl>
+    </header>
+    <div class="case-layout">
+      <nav class="case-nav" aria-label="On this page"><a href="#brief">Two-minute summary</a><a href="#prototype">Demo</a><a href="#decision">Product and AI design</a><a href="#evaluation">Evaluation</a><a href="#analysis">SQL analysis</a><a href="#rollout">Pilot and metrics</a></nav>
+      <div class="case-content">
+        <section id="brief"><h2>Two-minute summary</h2>
+          <p>A billing support agent may see the order, payment attempt and ledger entry in different systems. A failed card attempt may already have recovered. A repeated posting may be a display issue or an extra ledger entry. I designed the first release around collecting the right evidence and getting the case to the right owner.</p>
+          <p>I drew on two questions I worked on at CSG Ascendon: what happens to an unpaid renewal and which event starts the billing term. For this project I created a fictional policy catalog, a decision engine, an evaluation suite and an invoice-level SQL analysis. The analysis helped me choose renewal status and posting reconciliation as the first workflows to validate.</p>
+          <div class="callout"><strong>Prototype status</strong><p>The demo runs on synthetic records and fixed rules. The generative AI component is a proposed next step. The measured results below are for the prototype.</p></div>
+        </section>
+        <section id="prototype"><h2>Try a billing support case</h2><p>Choose a sample case, review the available evidence and run triage. Try the conflicting-rules case to see when the assistant withholds a citation and escalates.</p>
+          <div class="demo billing-demo" data-billing-demo>
+            <div class="demo-header"><strong>Billing triage</strong><span>Synthetic tickets · Read-only</span></div>
+            <div class="billing-workbench">
+              <form class="billing-input">
+                <label for="billing-case">Sample ticket</label>
+                <select id="billing-case" required><option value="">Loading sample tickets…</option></select>
+                <p class="eyebrow">Available evidence</p>
+                <pre aria-label="Available evidence" data-case-facts></pre>
+                <button type="submit">Run triage <span aria-hidden="true">→</span></button>
+              </form>
+              <div class="billing-result" data-triage-result hidden>
+                <p class="billing-outcome" data-outcome></p>
+                <h3>Recommended handling</h3><p data-explanation></p>
+                <dl><div><dt>Policy reference</dt><dd data-policy></dd></div><div><dt>Missing evidence</dt><dd data-missing></dd></div><div><dt>Next step for the agent</dt><dd data-next></dd></div></dl>
+              </div>
+            </div>
+            <p class="screen-reader" role="status" data-announcement></p>
+            <noscript><p class="demo-fallback">Enable JavaScript for the interactive demo. The policy, evaluation and analytics sections below are available without JavaScript.</p></noscript>
+          </div>
+        </section>
+        <section id="decision"><h2>What the rules decide</h2><p>In the proposed workflow, Support assembles the latest payment outcome, account eligibility, activation date or posting references. The decision layer classifies the case and identifies missing fields. A Billing or Support owner reviews the recommendation before acting.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic billing policy catalog"><table><thead><tr><th scope="col">Sample policy</th><th scope="col">Agent decision</th></tr></thead><tbody>
+            <tr><th scope="row">R1 · Failed renewal</th><td>Review postpaid routing only for a confirmed failed payment, an enabled operator setting and an eligible linked account.</td></tr>
+            <tr><th scope="row">R2 · Activation date</th><td>Use confirmed service activation to assess the billing start. Request the activation event when it is missing.</td></tr>
+            <tr><th scope="row">R3 · Uncertain handoff</th><td>Escalate to Billing with the renewal and posting references and reconcile the ledger before replay.</td></tr>
+            <tr><th scope="row">R4 · Possible duplicate</th><td>Compare posting references. If two distinct references point to the same renewal, escalate for reconciliation.</td></tr>
+          </tbody></table></div>
+          <h3>Where I’d use generative AI</h3><p>I’d use a model to draft an agent-readable explanation from validated facts and a retrieved, versioned policy excerpt. The decision engine would own routing and evidence checks. Ticket notes would be treated as input data. A response validator would check the citation ID and permitted action against the decision. Missing or conflicting policy would trigger the fixed escalation response. The workflow has read-only access and sends no billing commands.</p>
+        </section>
+        <section id="evaluation"><h2>Prototype evaluation</h2>
+          <div class="metrics-strip"><div><strong>24/24</strong><span>Matched expected diagnosis, routing and evidence</span></div><div><strong>21/21</strong><span>Applicable policy references matched</span></div><div><strong>9/9</strong><span>Expected escalations triggered</span></div></div>
+          <p>The suite covers incomplete records, contradictory policies, out-of-scope requests and ticket notes that ask the assistant to override policy. Three cases had no single applicable rule, and the engine withheld a citation in all three. The expected outputs were defined for these fixtures, so I’d use a separate held-out set for the generative pilot.</p>
+          <p>In a warmed-up local Node run, the 95th percentile of batch-average rule time was under 0.001 ms per case. Provider inference cost was $0 because the demo made zero model requests. End-to-end model latency and cost per case would be measured separately in a pilot.</p>
+          <a class="text-link" href="billing-evaluation.mjs" download>Download the 24-case evaluation script <span aria-hidden="true">↓</span></a><br>
+          <a class="text-link" href="billing-triage.mjs" download>Download the rules engine <span aria-hidden="true">↓</span></a><p class="run-note">Save both files in one folder and run <code>node billing-evaluation.mjs</code>.</p>
+        </section>
+        <section id="analysis"><h2>What the SQL changed</h2><p>I built a fixture with four subscriptions, 16 invoices, 20 payment attempts and 10 support tickets. I ranked attempts within each invoice and aggregated ticket counts before joining, so retries and repeat tickets did not multiply invoice counts.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic billing analysis results"><table><thead><tr><th scope="col">Question</th><th scope="col">Result in the sample</th></tr></thead><tbody>
+            <tr><th scope="row">How often did an attempt fail?</th><td>11 of 20 attempts failed.</td></tr>
+            <tr><th scope="row">How many attempted invoices were still unpaid?</th><td>5 of 14 invoices had a failed latest attempt. Two invoices had no attempt and are excluded.</td></tr>
+            <tr><th scope="row">How often did initially failed invoices reach paid status?</th><td>3 of 8 initially failed invoices later had a successful attempt.</td></tr>
+            <tr><th scope="row">Where did support tickets concentrate?</th><td>7 of 10 tickets were linked to those five latest-failed invoices. Five concerned renewal status and two concerned posting reconciliation.</td></tr>
+          </tbody></table></div>
+          <div class="callout"><strong>Recommendation</strong><p>Start with a status-and-evidence summary for failed renewals. Include the latest attempt and posting reference, then route unclear postings to Billing. The fixture shows how the analysis would drive that decision. To check whether the pattern holds, review a month of de-identified tickets, connect them to invoices by reference, and verify how often repeat tickets reflect the same unresolved issue.</p></div>
+          <a class="text-link" href="billing-analysis.sql" download>Download the SQLite queries and synthetic records <span aria-hidden="true">↓</span></a>
+        </section>
+        <section id="rollout"><h2>How I’d pilot it</h2><ol class="steps"><li><strong>Baseline.</strong> Ask Billing and Support leads to independently label a small set of resolved tickets. Record the first-action time and which records agents had to open.</li><li><strong>Shadow mode.</strong> Compare the assistant’s output against the reviewers’ decisions on a held-out set. Include case notes that contradict the structured record, stale policies and unknown issue types. Evaluate citation support and escalation recall as well as time and cost.</li><li><strong>Agent pilot.</strong> Compare time to the first correct action and seven-day reopen rate with the baseline. Review false suggestions on every billing correction case. Pause on any recommendation that bypasses required review or cites a policy that does not support the decision.</li></ol></section>
+      </div>
+    </div>
+    <a class="next-case" href="subscription-recovery.html"><span class="eyebrow">Related case study</span><strong>Subscription recovery and service continuity <span aria-hidden="true">↗</span></strong></a>
+  </main>
+  <footer class="site-foot wrap"><span>Shruti Suryawanshi</span><a href="https://www.linkedin.com/in/shruti-suryawanshi-62a516a7/">LinkedIn ↗</a></footer>
+</body>
+</html>
