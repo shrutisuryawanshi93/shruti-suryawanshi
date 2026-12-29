@@ -198,3 +198,30 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .roadmap { grid-template-columns: 1fr; }
   .brand { font-size: .88rem; }
 }
+
+/* RecoverFlow: featured product and evidence */
+.featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; }
+.recoverflow-card-visual { display: grid; align-content: center; padding: clamp(.8rem, 2vw, 1.45rem); background: #e8edf8; min-width: 0; overflow: hidden; }
+.recoverflow-card-visual img { display: block; width: 100%; height: auto; border: 1px solid #c9d4e9; border-radius: 8px; box-shadow: 0 12px 28px #1f386620; }
+.featured-project .card-content { justify-content: center; }
+.featured-project .card-content h3 { font-size: clamp(2.4rem, 4vw, 3.8rem); }
+.feature-actions { display: flex; gap: .75rem 1rem; flex-wrap: wrap; align-items: center; margin-block: .35rem .45rem; }
+.feature-actions .text-link { margin-top: 0; }
+.featured-project .feature-note { font-size: .76rem; margin: .75rem 0 0 !important; color: var(--muted); }
+.rf-evidence { margin-top: 1.15rem; }
+.rf-screenshot { margin: 1.05rem 0 1.35rem; }
+.rf-screenshot img { width: 100%; height: auto; display: block; border: 1px solid #c9d4e9; border-radius: 9px; background: #e8edf8; }
+.rf-screenshot figcaption { margin-top: .45rem; color: var(--muted); font-size: .83rem; }
+.rf-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-top: 1.35rem; }
+.rf-hero-actions .text-link { white-space: normal; }
+.rf-case .case-hero h1 { max-width: 20ch; }
+.rf-case .case-hero .lead { max-width: 65ch; }
+.rf-case .case-content h3 { margin-top: 1.1rem; margin-bottom: .4rem; font-size: 1.05rem; }
+.rf-case .case-content ul { padding-left: 1.4rem; margin-block: .6rem; }
+.rf-case .case-content li + li { margin-top: .35rem; }
+.rf-case .diagram li + li { margin-top: 0; }
+.rf-case .case-content table { min-width: 31rem; }
+@media (max-width: 760px) {
+  .featured-project { display: flex; flex-direction: column; }
+  .recoverflow-card-visual { padding: 1rem; }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RecoverFlow: a functional, AI-assisted product prototype exploring configurable subscription payment recovery, revenue assurance and customer service continuity.">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>RecoverFlow · Shruti Suryawanshi</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="rf-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SS</span> Shruti Suryawanshi</a><nav aria-label="Main navigation"><a href="./#work">All work</a><a href="./#about">About</a></nav></header>
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="back" href="./#work">← Selected work</a>
+      <p class="eyebrow"><span class="dot purple"></span> Independent product concept · Working sandbox</p>
+      <h1>RecoverFlow: <em>subscription payment recovery.</em></h1>
+      <p class="lead">Exploring how subscription businesses can recover failed renewals while balancing service continuity, unpaid exposure and consistent account treatment.</p>
+      <div class="rf-hero-actions"><a class="button" href="recoverflow/demo.html">Try the live demo <span aria-hidden="true">↗</span></a><a class="text-link" href="#validation">View validation evidence ↓</a><a class="text-link" href="recoverflow/RecoverFlow-source.zip">Download source code</a></div>
+      <dl class="case-meta"><div><dt>My role</dt><dd>Product lead · AI-assisted development</dd></div><div><dt>Primary persona</dt><dd>Billing operations lead</dd></div><div><dt>Status</dt><dd>Tested portfolio prototype</dd></div></dl>
+    </header>
+    <div class="case-layout">
+      <nav class="case-nav" aria-label="On this page"><a href="#brief">Problem and hypothesis</a><a href="#scope">MVP scope</a><a href="#decision">Product decision</a><a href="#experience">Interactive workflow</a><a href="#architecture">Technical design</a><a href="#validation">Validation and iteration</a><a href="#process">AI-assisted process</a><a href="#roadmap">Pilot and roadmap</a></nav>
+      <div class="case-content">
+        <section id="brief">
+          <h2>Failed renewals are more than a payment problem.</h2>
+          <p>A recurring payment decline creates decisions across billing, collections and customer care: when to retry, whether to keep service available, how to treat the unpaid balance and whether to allow subscription changes. A billing operator needs one consistent view of both money and customer state.</p>
+          <p><strong>Product hypothesis.</strong> A configurable recovery workflow with transparent account states and a traceable transaction ledger could reduce ambiguity and help teams balance collection with service continuity.</p>
+          <div class="callout"><strong>Scope of evidence</strong><p>RecoverFlow is an independently developed discovery sandbox. All customers, financial values, transactions and integrations are simulated. The problem and persona are domain-informed hypotheses; no external customer research, live pilot or commercial improvements are claimed.</p></div>
+          <figure class="rf-screenshot"><img src="recoverflow/dashboard.png" width="1440" height="1040" alt="Actual RecoverFlow dashboard with simulated recovered revenue, rate, revenue at risk, failed payments and failure reason breakdown"><figcaption>Working dashboard: the operator can inspect simulated recovery and outstanding exposure together.</figcaption></figure>
+        </section>
+        <section id="scope">
+          <h2>Start with the decisions that matter.</h2>
+          <p>The MVP focuses on the lifecycle from payment failure to settlement, not on reproducing an entire billing platform.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="MVP prioritization"><table><thead><tr><th scope="col">Priority</th><th scope="col">Capability</th><th scope="col">Rationale</th></tr></thead><tbody>
+            <tr><th scope="row">P0</th><td>Recovery dashboard, payment directory and customer details</td><td>Understand the failed charge and account state before acting.</td></tr>
+            <tr><th scope="row">P0</th><td>Grace, retries and immediate transfer</td><td>Compare alternative collection strategies.</td></tr>
+            <tr><th scope="row">P0</th><td>Settlements, subscription restrictions and simulator</td><td>Explore end-to-end financial and service behavior safely.</td></tr>
+            <tr><th scope="row">P1</th><td>Mock API explorer, export and guided demo</td><td>Make the rules inspectable and the experience independently testable.</td></tr>
+          </tbody></table></div>
+          <p>Real billing processors, production authentication, customer notifications, taxes, multi-currency accounting and durable multi-user storage are intentionally excluded.</p>
+        </section>
+        <section id="decision">
+          <h2>Two ways to recover an unpaid charge.</h2>
+          <p>Rather than prescribe one policy, I directed a configurable product design that compares a seven-day grace period with immediate transfer to postpaid collections.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of recovery strategies"><table><thead><tr><th scope="col">Decision</th><th scope="col">Grace period and retries</th><th scope="col">Immediate transfer</th></tr></thead><tbody>
+            <tr><th scope="row">At failure</th><td>Record the unpaid charge.</td><td>Record the unpaid charge and classify it as postpaid.</td></tr>
+            <tr><th scope="row">Retry timing</th><td>Default days 1, 3 and 5.</td><td>No retries.</td></tr>
+            <tr><th scope="row">Transfer</th><td>Day 7 if eligible and automatic transfer is enabled.</td><td>Day 0.</td></tr>
+            <tr><th scope="row">Service</th><td>Active during grace and after automatic transfer.</td><td>Active after immediate transfer.</td></tr>
+            <tr><th scope="row">Cash collected by transfer</th><td>$0</td><td>$0</td></tr>
+          </tbody></table></div>
+          <p><strong>Trade-off.</strong> Grace gives a customer more opportunity to pay through retries. Immediate transfer makes debt visible to postpaid collection sooner, but neither policy guarantees better collection without real-world evidence.</p>
+          <figure class="rf-screenshot"><img src="recoverflow/instant-policy.png" width="1280" height="870" alt="Recovery rules screen showing immediate day-zero postpaid transfer with no retries and restricted plan changes until payment"><figcaption>Recovery strategy configuration: a zero-day transfer and a separate control for plan changes.</figcaption></figure>
+          <h3>Rules that protect financial consistency</h3>
+          <ol class="criteria"><li>Existing failures retain their original recovery policy snapshot.</li><li>Partial settlement reduces debt, but does not clear an enabled plan-change restriction while a balance remains.</li><li>Only retry and settlement credits count toward recovered revenue; transferring a receivable does not.</li><li>Reject duplicates, excessive settlements and invalid retries without committing a transaction.</li></ol>
+        </section>
+        <section id="experience">
+          <h2>Try an end-to-end recovery.</h2>
+          <p>The guided demo runs the same $125 simulated renewal under either strategy without affecting the main workspace.</p>
+          <figure class="flow-figure"><figcaption>Compare both paths, then collect the balance</figcaption><ol class="diagram"><li><strong>$125 renewal fails</strong><span>Record the original debt.</span></li><li><strong>Apply the policy</strong><span>Retry through grace or transfer on day 0.</span></li><li><strong>Collect $25</strong><span>$100 remains outstanding; plan changes are restricted.</span></li><li><strong>Collect $100</strong><span>Balance clears and plan change is allowed.</span></li></ol></figure>
+          <figure class="rf-screenshot"><img src="recoverflow/tour.png" width="1280" height="870" alt="Guided demo where visitors select a recovery strategy and follow a simulated renewal step by step"><figcaption>The guided experience offers repeatable scenarios, a reset option and isolated state.</figcaption></figure>
+          <a class="button" href="recoverflow/demo.html">Open RecoverFlow <span aria-hidden="true">↗</span></a>
+          <p style="margin-top:.65rem">Choose <strong>Guided demo</strong> in the application sidebar or use the top simulation badge to compare both paths.</p>
+        </section>
+        <section id="architecture">
+          <h2>One transaction model across UI and APIs.</h2>
+          <p>React, TypeScript, Tailwind CSS and Vite power the browser interface. A shared domain engine validates commands, appends ordered ledger events and updates account/payment state. The mock API adapter and reporting layer use that same model. Monetary amounts are stored as integer cents.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Mock API contracts"><table><thead><tr><th scope="col">Mock operation</th><th scope="col">Product intent</th></tr></thead><tbody><tr><th scope="row"><code>POST /failures</code></th><td>Record a failed renewal. Immediate mode appends the ordered transfer event in the same transaction.</td></tr><tr><th scope="row"><code>PUT /rules</code></th><td>Configure recovery strategy, retry schedule and subscription restrictions.</td></tr><tr><th scope="row"><code>POST /retry</code></th><td>Record an eligible retry result.</td></tr><tr><th scope="row"><code>POST /settle</code></th><td>Apply a collection credit and reconcile the remaining balance.</td></tr><tr><th scope="row"><code>PATCH /subscription</code></th><td>Change a plan only when the applicable debt restriction permits it.</td></tr></tbody></table></div>
+          <p>Invalid commands return explicit errors without state changes. The explorer is an in-process simulation, not an external API integration.</p>
+        </section>
+        <section id="validation">
+          <h2>Validation revealed four defects.</h2>
+          <p>I reviewed the updated prototype, tested the workflows and went through the identified defects. The Codex engineering audit documented and retested the fixes.</p>
+          <div class="metrics-strip rf-evidence"><div><strong>38</strong><span>Passing engineering checks</span></div><div><strong>4</strong><span>Baseline defects fixed</span></div><div><strong>0</strong><span>Open failures in executed checks</span></div></div>
+          <p>Final audit coverage: 25 Node tests and 13 Chrome browser checks, with build verification performed separately. Newly added suites mean the before/after totals are not directly comparable as an improvement percentage.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="QA defects and fixes"><table><thead><tr><th scope="col">Observed issue</th><th scope="col">Why it mattered</th><th scope="col">Fix</th></tr></thead><tbody><tr><th scope="row">Same-day receipts misclassified</th><td>Incorrect direct vs. postpaid collection breakdown.</td><td>Use ledger event order; $25 direct plus $100 postpaid equals $125 collected.</td></tr><tr><th scope="row">Empty cohort reporting</th><td>Misleading recovery-rate change with no failed dollars.</td><td>Display N/A for absent denominator, not 0%.</td></tr><tr><th scope="row">Unreconciled saved balance</th><td>Invalid persisted state could appear valid.</td><td>Validate restored ledger, preserve saved records and warn visibly.</td></tr><tr><th scope="row">Incorrect event wording</th><td>Implied service was restored when it never stopped.</td><td>Distinguish automatic transfer from manual restoration.</td></tr></tbody></table></div>
+          <p><a class="text-link" href="https://github.com/shrutisuryawanshi93/shruti-suryawanshi/blob/main/recoverflow/QA-REPORT.md">Read the engineering QA report ↗</a> · <a class="text-link" href="https://github.com/shrutisuryawanshi93/shruti-suryawanshi/blob/main/recoverflow/README.md">Technical documentation ↗</a></p>
+          <p class="run-note">Source: RecoverFlow functional audit, 29 December 2026 UTC. Chrome and emulated mobile viewports were exercised; additional browsers, physical devices, accessibility technologies and production workloads remain unverified.</p>
+        </section>
+        <section id="process">
+          <h2>How I used AI to accelerate product discovery.</h2>
+          <p>I used AI-assisted development to convert product requirements into a functional sandbox while retaining responsibility for the business decisions and validation. Codex generated the implementation, synthetic state, mock API, documentation and automated tests.</p>
+          <ol class="steps"><li><strong>Define.</strong> Frame the billing operations problem, target persona, MVP and acceptance expectations.</li><li><strong>Prototype.</strong> Translate recovery workflows, business rules and edge cases into a development brief.</li><li><strong>Inspect and refine.</strong> Request an engineering audit, add the immediate transfer strategy and guide visitors through both paths.</li><li><strong>Validate.</strong> Review transaction behavior, documented defects and the resulting engineering evidence.</li></ol>
+          <p>The lesson is that AI-assisted development is most useful when product intent, validation and limitations are explicit. It complements rather than replaces engineering expertise.</p>
+        </section>
+        <section id="roadmap">
+          <h2>What would a real pilot prove?</h2>
+          <p>Before expanding beyond a sandbox, validate the hypotheses with billing operations and finance teams. Establish a baseline and compare eligible cohorts under each recovery strategy.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Proposed pilot success measures"><table><thead><tr><th scope="col">Measure</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row">Recovery rate</th><td>Proportion of original failed dollars collected by cohort window end.</td></tr><tr><th scope="row">Recovered revenue</th><td>Actual receipt credits, excluding debt transfers.</td></tr><tr><th scope="row">Revenue at risk</th><td>Outstanding balance in the selected failure cohort.</td></tr><tr><th scope="row">Time to recovery</th><td>Elapsed time from failure to full collection.</td></tr><tr><th scope="row">Guardrails</th><td>Service continuity, aged debt, incorrect or duplicate transactions and complaints.</td></tr></tbody></table></div>
+          <div class="roadmap"><div><h3>Discover</h3>Validate operator needs, collection ownership and exception handling.</div><div><h3>Pilot</h3>Compare policies on controlled, measurable cohorts with guardrails.</div><div><h3>Scale</h3>Design authentication, reconciliation, idempotency, webhooks, scheduled processing and monitoring.</div></div>
+          <p>RecoverFlow is a product exploration tool, not a production payment system. No commercial results or real integrations are claimed.</p>
+        </section>
+      </div>
+    </div>
+    <a class="next-case" href="subscription-recovery.html"><span class="eyebrow">Related case study</span><strong>Subscription recovery and service continuity <span aria-hidden="true">↗</span></strong></a>
+  </main>
+  <footer class="site-foot wrap"><span>Shruti Suryawanshi</span><a href="https://www.linkedin.com/in/shruti-suryawanshi-62a516a7/">LinkedIn ↗</a></footer>
+</body>
+</html>
